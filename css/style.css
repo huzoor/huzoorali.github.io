@@ -343,9 +343,9 @@
 .service-content .service-item {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
     /* Lighter base shadow */
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.35s ease;
     /* Bouncy transition */
-    border-radius: 16px;
+    border-radius: 8px;
     /* softer corners */
     background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.04);
@@ -606,4 +606,75 @@ a {
 
 .fjost {
     font-family: 'Jost', sans-serif !important;
+}
+
+.resume-actions .btn {
+    min-height: 34px;
+}
+
+.meta-line {
+    color: var(--bs-primary);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.content-list {
+    padding-left: 1.15rem;
+}
+
+.content-list li {
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.content-list li:last-child {
+    margin-bottom: 0;
+}
+
+.project-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.35s ease;
+}
+
+.project-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bs-primary), #a29bfe);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.project-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.project-item:hover::after {
+    transform: scaleX(1);
+}
+
+.project-item .btn-md-square {
+    background: linear-gradient(135deg, var(--bs-primary), #6c5ce7) !important;
+    box-shadow: 0 8px 16px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+@media (max-width: 576px) {
+    .display-6 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+
+    .skill-tag {
+        padding: 7px 12px;
+    }
 }

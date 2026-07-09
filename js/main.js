@@ -4,20 +4,27 @@
     // Spinner
     var spinner = function () {
         setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
+            var spinnerElement = document.getElementById('spinner');
+            if (spinnerElement) {
+                spinnerElement.classList.remove('show');
             }
         }, 1);
     };
-    spinner(0);
-    
-    
+    spinner();
+
+    if (!$) {
+        return;
+    }
+
     // Initiate the wowjs
-    new WOW().init();
+    if (window.WOW) {
+        new WOW().init();
+    }
 
 
 
    // testimonial carousel
+   if ($.fn.owlCarousel) {
    $(".testimonial-carousel").owlCarousel({
     autoplay: true,
     items: 1,
@@ -32,6 +39,7 @@
         '<i class="bi bi-arrow-right"></i>'
     ]
     });
+    }
 
 
    // Back to top button
@@ -48,5 +56,4 @@
     });
 
 
-})(jQuery);
-
+})(window.jQuery);
